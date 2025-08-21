@@ -5,21 +5,28 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abarahho <abarahho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/20 14:07:43 by abarahho          #+#    #+#             */
-/*   Updated: 2025/08/20 14:46:58 by abarahho         ###   ########.fr       */
+/*   Created: 2025/08/21 09:38:58 by abarahho          #+#    #+#             */
+/*   Updated: 2025/08/21 09:55:42 by abarahho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Array.hpp"
+#include <iostream>
+
+template<typename T>
+const char* Array<T>::OutOfBoundsException::what() const throw()
+{
+    return ("Array index is out of bounds.");
+}
 
 template <typename T>
-Array<T>::Array() : elements(new T()), arraySize(0) {}
+Array<T>::Array() : elements(new T[0]()), arraySize(0) {}
 
 template <typename T>
 Array<T>::Array(unsigned int n) : elements(new T[n]()), arraySize(n) {}
 
 template <typename T>
-Array<T>::Array(const Array& src) : elements(new T[src.arraySize]), arraySize(src.arraySize)
+Array<T>::Array(const Array& src) : elements(new T[src.arraySize]()), arraySize(src.arraySize)
 {
     unsigned int i;
 
@@ -31,17 +38,18 @@ Array<T>::Array(const Array& src) : elements(new T[src.arraySize]), arraySize(sr
     }
 }
 
+// Copy assignment operator: performs a deep copy
 template <typename T>
 Array<T>& Array<T>::operator=(const Array& src)
 {
+    unsigned int i;
+
     if (this != &src)
     {
-        unsigned int i;
-
         i = 0;
         delete[] elements;
         arraySize = src.arraySize;
-        elements = new T[arraySize];
+        elements = new T[arraySize]();
         while (i < arraySize)
         {
             elements[i] = src.elements[i];
@@ -52,7 +60,8 @@ Array<T>& Array<T>::operator=(const Array& src)
 }
 
 template <typename T>
-Array<T>::~Array() {
+Array<T>::~Array()
+{
     delete[] elements;
 }
 
@@ -74,7 +83,7 @@ const T& Array<T>::operator[](unsigned int index) const
     return (elements[index]);
 }
 
-// Size member function
+// Size method
 template <typename T>
 unsigned int Array<T>::size() const
 {

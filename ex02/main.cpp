@@ -5,92 +5,66 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abarahho <abarahho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/20 14:04:45 by abarahho          #+#    #+#             */
-/*   Updated: 2025/08/20 15:06:53 by abarahho         ###   ########.fr       */
+/*   Created: 2025/08/21 09:39:41 by abarahho          #+#    #+#             */
+/*   Updated: 2025/08/21 09:59:22 by abarahho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Array.hpp"
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
 
-    class CustomClass {
-    public:
-        int value;
-        CustomClass() : value(0) {}
-        CustomClass(int v) : value(v) {}
-    };
-
-// Fonction utilitaire pour afficher les tests
-void printTestHeader(const std::string& header) {
-    std::cout << "\n--- " << header << " ---" << std::endl;
-}
-
-int main() {
-    srand(time(NULL));
-
-    // Test 1: Construction avec 0 élément
-    printTestHeader("Test 1: Construction avec 0 element");
+int main()
+{
+    std::cout << "--- Testing default constructor (empty array) ---" << std::endl;
     Array<int> emptyArray;
-    std::cout << "Taille de emptyArray: " << emptyArray.size() << std::endl;
+    std::cout << "Size of emptyArray: " << emptyArray.size() << std::endl;
     try {
-        emptyArray[0] = 42;
+        std::cout << emptyArray[0] << std::endl;
     } catch (const std::exception& e) {
-        std::cerr << "Erreur attendue: " << e.what() << std::endl;
+        std::cerr << "Caught exception: " << e.what() << std::endl;
     }
 
-    // Test 2: Construction avec un nombre d'éléments
-    printTestHeader("Test 2: Construction avec 5 elements");
+    std::cout << "\n--- Testing parameterized constructor (size 5) ---" << std::endl;
     Array<int> intArray(5);
-    std::cout << "Taille de intArray: " << intArray.size() << std::endl;
-
-    // Remplissage du tableau et affichage
+    std::cout << "Size of intArray: " << intArray.size() << std::endl;
+    std::cout << "Default values:" << std::endl;
     for (unsigned int i = 0; i < intArray.size(); ++i) {
-        intArray[i] = rand() % 100;
-        std::cout << "intArray[" << i << "] = " << intArray[i] << std::endl;
+        std::cout << "intArray[" << i << "]: " << intArray[i] << std::endl;
+        intArray[i] = i * 10;
     }
 
-    // Test 3: Test du constructeur de copie et de l'opérateur d'assignation
-    printTestHeader("Test 3: Copie en profondeur");
-    Array<int> copyArray = intArray; // Utilisation du constructeur de copie
-    Array<int> assignArray; // Utilisation de l'opérateur d'assignation
-    assignArray = intArray;
+    std::cout << "\n--- Testing values after initialization ---" << std::endl;
+    for (unsigned int i = 0; i < intArray.size(); ++i) {
+        std::cout << "intArray[" << i << "]: " << intArray[i] << std::endl;
+    }
+    
+    std::cout << "\n--- Testing copy constructor ---" << std::endl;
+    Array<int> copyArray(intArray);
+    std::cout << "Size of copyArray: " << copyArray.size() << std::endl;
+    std::cout << "Values in copyArray:" << std::endl;
+    for (unsigned int i = 0; i < copyArray.size(); ++i) {
+        std::cout << "copyArray[" << i << "]: " << copyArray[i] << std::endl;
+    }
 
-    // Modification de l'original pour vérifier que les copies ne sont pas affectées
-    intArray[0] = 999;
-    std::cout << "Original intArray[0] modifie: " << intArray[0] << std::endl;
-    std::cout << "Copie (copyArray[0]): " << copyArray[0] << std::endl;
-    std::cout << "Assignee (assignArray[0]): " << assignArray[0] << std::endl;
+    std::cout << "\n--- Testing deep copy (modifying original) ---" << std::endl;
+    intArray[2] = 999;
+    std::cout << "Original intArray[2] modified to: " << intArray[2] << std::endl;
+    std::cout << "Copy copyArray[2] remains: " << copyArray[2] << std::endl;
 
-    // Test 4: Accès hors limites
-    printTestHeader("Test 4: Acces hors limites");
+    std::cout << "\n--- Testing out of bounds exception ---" << std::endl;
     try {
-        std::cout << "Tentative d'acces a intArray[10]: ";
-        std::cout << intArray[10] << std::endl;
+        std::cout << "Trying to access index 5: ";
+        std::cout << intArray[5] << std::endl;
     } catch (const std::exception& e) {
-        std::cerr << "Erreur attendue: " << e.what() << std::endl;
+        std::cerr << "Caught exception: " << e.what() << std::endl;
     }
 
-    // Test 5: Tableau avec un autre type (par exemple, std::string)
-    printTestHeader("Test 5: Tableau de strings");
+    std::cout << "\n--- Testing with strings ---" << std::endl;
     Array<std::string> stringArray(3);
     stringArray[0] = "Hello";
     stringArray[1] = "World";
     stringArray[2] = "42";
-
     for (unsigned int i = 0; i < stringArray.size(); ++i) {
-        std::cout << "stringArray[" << i << "] = " << stringArray[i] << std::endl;
-    }
-
-    // Test 6: Tableau d'un type non trivial (classe personnalisée)
-    printTestHeader("Test 6: Tableau d'une classe personnalisee");
-    Array<CustomClass> customArray(2);
-    customArray[0] = CustomClass(100);
-    customArray[1] = CustomClass(200);
-
-    for (unsigned int i = 0; i < customArray.size(); ++i) {
-        std::cout << "customArray[" << i << "].value = " << customArray[i].value << std::endl;
+        std::cout << "stringArray[" << i << "]: " << stringArray[i] << std::endl;
     }
 
     return 0;
